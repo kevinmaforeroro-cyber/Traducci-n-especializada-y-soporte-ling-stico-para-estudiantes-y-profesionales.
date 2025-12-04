@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Traductora · Servicios de Traducción y Presentaciones</title>
+  <meta name="description" content="Traducción de documentos académicos, traducción simultánea para eventos, corrección y acompañamiento en presentaciones." />
+  <style>
+    :root{
+      --bg:#0b0b0b; /* negro profundo */
+      --panel:#111111;
+      --ink:#f6f4ef;
+      --muted:#bdb6a8;
+      --accent:#c59b2b; /* dorado */
+      --accent-700:#a67c1f;
+      --glass: rgba(255,255,255,0.03);
+      --border: rgba(255,255,255,0.04);
+      --radius:14px;
+      --maxw:1100px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#070707);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;line-height:1.5}
+    a{color:var(--accent);text-decoration:none}
+    header{position:sticky;top:0;backdrop-filter:blur(6px);background:linear-gradient(180deg, rgba(11,11,11,0.8), rgba(11,11,11,0.6));border-bottom:1px solid var(--border);z-index:50}
+    .container{max-width:var(--maxw);margin:0 auto;padding:28px}
+    .nav{display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-700));display:flex;align-items:center;justify-content:center;font-weight:700;color:#0b0b0b}
+    nav ul{display:flex;gap:18px;list-style:none;padding:0;margin:0}
+    nav a{font-weight:600;color:var(--muted)}
+    .cta{background:transparent;border:1px solid var(--accent);padding:8px 14px;border-radius:10px;color:var(--accent);font-weight:700}
+
+    /* HERO */
+    .hero{padding:64px 0;display:grid;grid-template-columns:1fr 380px;gap:36px;align-items:center}
+    .badge{display:inline-block;background:var(--glass);padding:6px 10px;border-radius:999px;color:var(--muted);font-weight:700;border:1px solid var(--border);font-size:13px}
+    .title{font-size:34px;margin:18px 0 12px;color:var(--ink);line-height:1.06}
+    .lead{color:var(--muted);font-size:16px}
+    .hero-actions{margin-top:20px;display:flex;gap:12px}
+    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-700));color:#080808;padding:12px 18px;border-radius:10px;font-weight:800;border:none}
+    .btn-secondary{background:transparent;border:1px solid var(--border);padding:12px 18px;border-radius:10px;color:var(--muted)}
+
+    .panel{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:22px;border-radius:16px;border:1px solid var(--border)}
+    .quote{font-style:italic;color:var(--muted)}
+
+    /* SERVICES */
+    section{padding:56px 0}
+    h2.section-title{font-size:22px;margin:0 0 12px}
+    p.section-lead{color:var(--muted);margin:0 0 18px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .card{background:rgba(255,255,255,0.01);padding:18px;border-radius:12px;border:1px solid var(--border)}
+    .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .chip{background:rgba(197,155,43,0.12);color:var(--accent);padding:6px 8px;border-radius:999px;font-weight:700;font-size:13px;border:1px solid rgba(197,155,43,0.2)}
+
+    /* CLIENTS */
+    .client-row{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+    .logo-placeholder{width:120px;height:44px;border-radius:8px;background:linear-gradient(90deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));display:flex;align-items:center;justify-content:center;color:var(--muted);border:1px dashed rgba(255,255,255,0.03)}
+
+    /* FAQ */
+    details{background:var(--glass);padding:12px 16px;border-radius:10px;border:1px solid var(--border);margin-bottom:8px}
+    summary{font-weight:700;cursor:pointer}
+
+    /* CONTACT */
+    .contact-grid{display:grid;grid-template-columns:1fr 380px;gap:24px;align-items:start}
+    .contact-panel{padding:18px;border-radius:12px;border:1px solid var(--border);background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.005))}
+    .contact-actions{display:flex;flex-direction:column;gap:12px}
+    .whatsapp{display:inline-flex;align-items:center;gap:8px;background:#25D366;color:#001; padding:10px 14px;border-radius:10px;font-weight:800}
+
+    footer{padding:28px 0;color:var(--muted);border-top:1px solid var(--border)}
+
+    /* Responsive */
+    @media (max-width:900px){
+      .hero{grid-template-columns:1fr;}
+      .cards{grid-template-columns:1fr}
+      .contact-grid{grid-template-columns:1fr}
+      nav ul{display:none}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">LM</div>
+        <div>
+          <div style="font-weight:800">Profesional de Lenguas Modernas</div>
+          <div style="font-size:13px;color:var(--muted)">Traducción · Interpretación · Soporte académico</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="#servicios">Servicios</a></li>
+          <li><a href="#clientes">Clientes</a></li>
+          <li><a href="#faq">FAQ</a></li>
+          <li><a href="#contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <div style="display:flex;gap:10px;align-items:center">
+        <a class="cta" href="#contacto">Contactar</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- HERO -->
+    <section class="hero">
+      <div>
+        <span class="badge">Servicios · Online y presencial</span>
+        <h1 class="title">Traducción especializada y soporte lingüístico para estudiantes y profesionales</h1>
+        <p class="lead">Ofrezco traducción de documentos académicos, interpretación y acompañamiento para presentaciones. Trabajo con un enfoque creativo y académico para que tus ideas crucen idiomas con precisión y estilo.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#contacto">Reservar consulta</a>
+          <a class="btn-secondary" href="#servicios">Ver servicios</a>
+        </div>
+        <div style="margin-top:18px" class="panel">
+          <div class="quote">“Claridad, fidelidad y tono: traducciones que respetan la voz del autor.” — Ejemplo (placeholder)</div>
+        </div>
+      </div>
+
+      <aside class="panel">
+        <h3 style="margin:0 0 8px">¿A quién ayudo?</h3>
+        <p class="lead" style="margin:0">Estudiantes, investigadores y profesionales que necesitan comunicarse con precisión en contextos académicos y eventos.</p>
+        <div style="margin-top:14px">
+          <strong style="color:var(--muted);font-size:13px">Contacto rápido</strong>
+          <div style="margin-top:10px;display:flex;gap:10px;flex-direction:column">
+            <a class="whatsapp" href="https://wa.me/573025452838?text=Hola%2C%20estoy%20interesado%20en%20tus%20servicios%20de%20traducci%C3%B3n" target="_blank">📲 WhatsApp</a>
+            <button class="btn-secondary" id="openForm">📋 Completar formulario</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section id="servicios">
+      <h2 class="section-title">Servicios</h2>
+      <p class="section-lead">Servicios pensados para contextos académicos y profesionales, con atención al detalle y respeto al registro del autor.</p>
+      <div class="cards" style="margin-top:16px">
+        <div class="card">
+          <h3 style="margin:0">Traducción de documentos académicos</h3>
+          <p style="color:var(--muted);margin:8px 0 0">Traducción de artículos, tesis, resúmenes y capítulos con revisión de estilo y terminología específica.</p>
+          <div class="chips">
+            <span class="chip">Artículos</span>
+            <span class="chip">Tesis</span>
+            <span class="chip">Terminología</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0">Traducción simultánea para eventos</h3>
+          <p style="color:var(--muted);margin:8px 0 0">Interpretación para conferencias, seminarios y reuniones internacionales, con preparación previa del contenido cuando sea posible.</p>
+          <div class="chips">
+            <span class="chip">Conferencias</span>
+            <span class="chip">Seminarios</span>
+            <span class="chip">Online / Presencial</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0">Corrección y edición de textos</h3>
+          <p style="color:var(--muted);margin:8px 0 0">Revisión ortotipográfica y de estilo para garantizar coherencia, claridad y registro adecuado al público objetivo.</p>
+          <div class="chips">
+            <span class="chip">Estilo</span>
+            <span class="chip">Gramática</span>
+            <span class="chip">Coherencia</span>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 style="margin:0">Acompañamiento en presentaciones académicas</h3>
+          <p style="color:var(--muted);margin:8px 0 0">Sesiones de preparación lingüística y práctica para presentaciones, defensa de tesis y charlas internacionales.</p>
+          <div class="chips">
+            <span class="chip">Pitch</span>
+            <span class="chip">Defensa</span>
+            <span class="chip">Pronunciación</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CLIENTES -->
+    <section id="clientes">
+      <h2 class="section-title">Clientes y experiencia</h2>
+      <p class="section-lead">Trabajo con estudiantes, investigadores y equipos de proyectos que necesitan soporte lingüístico preciso. A continuación, algunos ejemplos de clientes / instituciones (placeholders).</p>
+      <div class="client-row" style="margin-top:16px">
+        <div class="logo-placeholder">Universidad (placeholder)</div>
+        <div class="logo-placeholder">Revista Académica (placeholder)</div>
+        <div class="logo-placeholder">Organizador de Eventos (placeholder)</div>
+        <div class="logo-placeholder">Equipo de Investigación (placeholder)</div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq">
+      <h2 class="section-title">Preguntas frecuentes</h2>
+      <p class="section-lead">Respuestas claras a dudas comunes sobre procesos y tiempos.</p>
+      <div style="margin-top:12px">
+        <details>
+          <summary>¿Cuál es el plazo típico para la traducción de un artículo?</summary>
+          <div style="color:var(--muted);margin-top:8px">Depende de la extensión y la complejidad. Para un artículo corto (3-5 páginas) normalmente 3–5 días; trabajos más largos se cotizan individualmente.</div>
+        </details>
+        <details>
+          <summary>¿Ofreces revisiones después de la entrega?</summary>
+          <div style="color:var(--muted);margin-top:8px">Sí, incluyo una ronda de ajustes menores para asegurar que el resultado final cumpla con tus expectativas.</div>
+        </details>
+        <details>
+          <summary>¿Cómo preparo material para una interpretación simultánea?</summary>
+          <div style="color:var(--muted);margin-top:8px">Lo ideal es compartir el programa, presentaciones y cualquier glosario con antelación para preparar terminología y referencias.</div>
+        </details>
+      </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contacto">
+      <h2 class="section-title">Contacto</h2>
+      <p class="section-lead">¿Listo para trabajar juntos? Escríbeme por WhatsApp o completa el formulario rápido.</p>
+
+      <div class="contact-grid" style="margin-top:16px">
+        <div>
+          <div class="contact-panel">
+            <h3 style="margin-top:0">Envíame un mensaje</h3>
+            <p style="color:var(--muted)">Respuesta rápida por WhatsApp. También reviso los formularios que me envíes.</p>
+            <div class="contact-actions" style="margin-top:12px">
+              <a class="whatsapp" href="https://wa.me/573025452838?text=Hola%2C%20me%20interesa%20tu%20servicio%20de%20traducci%C3%B3n" target="_blank">📲 Enviar WhatsApp</a>
+              <button class="btn-secondary" id="openForm2">📋 Abrir formulario integrado</button>
+            </div>
+          </div>
+
+          <footer style="margin-top:16px">
+            <small>© <span id="year"></span> Profesional de Lenguas Modernas — Diseño creativo y académico · Paleta: dorado & negro</small>
+          </footer>
+        </div>
+
+        <aside>
+          <div class="panel">
+            <h3 style="margin:0 0 8px">Formulario (Google Forms)</h3>
+            <p style="color:var(--muted);margin:0 0 12px">Formulario embebido — puedes completarlo directamente aquí.</p>
+            <div style="border-radius:10px;border:1px solid var(--border);overflow:hidden;background:rgba(255,255,255,0.01)">
+              <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfkC4Q77UOUQJRBMv92SBbD1kIi30TgWgcPXepbJ_HNWSa_nA/viewform?embedded=true" style="width:100%;min-height:640px;border:0;display:block"></iframe>
+            </div>
+          </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <div id="modal" style="position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:120">
+    <div style="width:90%;max-width:920px;background:var(--panel);border-radius:12px;padding:12px;border:1px solid var(--border)">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <strong style="color:var(--ink)">Formulario</strong>
+        <button id="closeModal" style="background:transparent;border:none;color:var(--muted);font-size:18px">✕</button>
+      </div>
+      <!-- REEMPLAZA el src del iframe por tu Google Form embebido -->
+      <iframe id="gform" src="https://docs.google.com/forms/d/e/1FAIpQLSfkC4Q77UOUQJRBMv92SBbD1kIi30TgWgcPXepbJ_HNWSa_nA/viewform?embedded=true" style="width:100%;height:640px;border:0;border-radius:8px"></iframe>
+    </div>
+  </div>
+
+  <script>
+    // Año dinámico
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Modal formulario
+    const modal = document.getElementById('modal');
+    const open = document.getElementById('openForm');
+    const open2 = document.getElementById('openForm2');
+    const close = document.getElementById('closeModal');
+    open && open.addEventListener('click', ()=> modal.style.display='flex');
+    open2 && open2.addEventListener('click', ()=> modal.style.display='flex');
+    close && close.addEventListener('click', ()=> modal.style.display='none');
+    modal && modal.addEventListener('click', (e)=>{ if(e.target===modal) modal.style.display='none' });
+
+    // Smooth scroll for anchors
+    document.querySelectorAll('a[href^="#"]').forEach(a=>{
+      a.addEventListener('click', function(e){
+        e.preventDefault();
+        const id = this.getAttribute('href');
+        if(id==='#') return;
+        const el = document.querySelector(id);
+        if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+      })
+    });
+
+    // Nota: reemplaza el src del iframe con tu enlace de Google Forms embebido.
+    // Ejemplo de enlace embebido: https://docs.google.com/forms/d/e/IDENTIFICADOR/viewform?embedded=true
+  </script>
+</body>
+</html>
